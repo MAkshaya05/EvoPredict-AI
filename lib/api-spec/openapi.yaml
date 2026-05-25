@@ -3,13 +3,24 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: EvoPredict AI – Predictive Viral Mutation Intelligence System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: viruses
+    description: Virus data management
+  - name: predictions
+    description: Mutation prediction operations
+  - name: monitoring
+    description: Real-time mutation monitoring
+  - name: analytics
+    description: Analytics and trend data
+  - name: ai
+    description: AI assistant operations
+
 paths:
   /healthz:
     get:
@@ -24,6 +35,378 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── Viruses ──────────────────────────────────────────────────────────────────
+  /viruses:
+    get:
+      operationId: listViruses
+      tags: [viruses]
+      summary: List all tracked viruses
+      responses:
+        "200":
+          description: List of viruses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Virus"
+    post:
+      operationId: createVirus
+      tags: [viruses]
+      summary: Add a new virus to track
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VirusInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Virus"
+
+  /viruses/{id}:
+    get:
+      operationId: getVirus
+      tags: [viruses]
+      summary: Get a specific virus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Virus details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Virus"
+        "404":
+          description: Not found
+
+  # ── Predictions ──────────────────────────────────────────────────────────────
+  /predictions:
+    get:
+      operationId: listPredictions
+      tags: [predictions]
+      summary: List all prediction analyses
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of predictions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Prediction"
+    post:
+      operationId: createPrediction
+      tags: [predictions]
+      summary: Run a new mutation prediction analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictionInput"
+      responses:
+        "201":
+          description: Prediction created and analysis queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prediction"
+
+  /predictions/{id}:
+    get:
+      operationId: getPrediction
+      tags: [predictions]
+      summary: Get a specific prediction result
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Prediction details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prediction"
+        "404":
+          description: Not found
+
+  /predictions/{id}/report:
+    get:
+      operationId: getPredictionReport
+      tags: [predictions]
+      summary: Get detailed mutation report for a prediction
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Detailed mutation report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MutationReport"
+
+  # ── Monitoring ───────────────────────────────────────────────────────────────
+  /monitoring/events:
+    get:
+      operationId: listMonitoringEvents
+      tags: [monitoring]
+      summary: List recent mutation monitoring events
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: severity
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of monitoring events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MonitoringEvent"
+    post:
+      operationId: createMonitoringEvent
+      tags: [monitoring]
+      summary: Log a new monitoring event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MonitoringEventInput"
+      responses:
+        "201":
+          description: Event created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MonitoringEvent"
+
+  /monitoring/alerts:
+    get:
+      operationId: listAlerts
+      tags: [monitoring]
+      summary: List active outbreak alerts
+      responses:
+        "200":
+          description: Active alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  # ── Analytics ────────────────────────────────────────────────────────────────
+  /analytics/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [analytics]
+      summary: Get high-level dashboard statistics
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /analytics/mutation-trends:
+    get:
+      operationId: getMutationTrends
+      tags: [analytics]
+      summary: Get mutation trend data for charts
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: virusId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Mutation trend data points
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrendDataPoint"
+
+  /analytics/risk-distribution:
+    get:
+      operationId: getRiskDistribution
+      tags: [analytics]
+      summary: Get risk level distribution across predictions
+      responses:
+        "200":
+          description: Risk distribution breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RiskDistributionItem"
+
+  /analytics/region-activity:
+    get:
+      operationId: getRegionActivity
+      tags: [analytics]
+      summary: Get mutation activity by geographic region
+      responses:
+        "200":
+          description: Region-level activity data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RegionActivity"
+
+  /analytics/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [analytics]
+      summary: Get recent activity feed for the dashboard
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Recent activity feed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  # ── AI Assistant ─────────────────────────────────────────────────────────────
+  /ai/conversations:
+    get:
+      operationId: listConversations
+      tags: [ai]
+      summary: List AI assistant conversations
+      parameters:
+        - name: userId
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Conversations list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Conversation"
+    post:
+      operationId: createConversation
+      tags: [ai]
+      summary: Start a new AI assistant conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationInput"
+      responses:
+        "201":
+          description: Conversation created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  /ai/conversations/{id}/messages:
+    get:
+      operationId: getConversationMessages
+      tags: [ai]
+      summary: Get messages in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Messages list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Message"
+    post:
+      operationId: sendMessage
+      tags: [ai]
+      summary: Send a message to AI assistant (streams SSE response)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MessageInput"
+      responses:
+        "200":
+          description: SSE stream of AI response
+          content:
+            text/event-stream:
+              schema:
+                type: string
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +417,344 @@ components:
       required:
         - status
 
+    # ── Virus ──────────────────────────────────────────────────────────────────
+    Virus:
+      type: object
+      required: [id, name, family, status, riskLevel, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        family:
+          type: string
+        description:
+          type: ["string", "null"]
+        status:
+          type: string
+          description: active | contained | monitoring
+        riskLevel:
+          type: string
+          description: low | medium | high | critical
+        region:
+          type: ["string", "null"]
+        mutationRate:
+          type: ["number", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    VirusInput:
+      type: object
+      required: [name, family, status, riskLevel]
+      properties:
+        name:
+          type: string
+        family:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        riskLevel:
+          type: string
+        region:
+          type: string
+        mutationRate:
+          type: number
+
+    # ── Prediction ─────────────────────────────────────────────────────────────
+    Prediction:
+      type: object
+      required: [id, userId, virusName, model, status, riskLevel, confidenceScore, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        virusName:
+          type: string
+        virusId:
+          type: ["integer", "null"]
+        model:
+          type: string
+          description: standard | advanced | experimental
+        status:
+          type: string
+          description: pending | running | completed | failed
+        riskLevel:
+          type: string
+          description: low | medium | high | critical
+        confidenceScore:
+          type: number
+        mutationsFound:
+          type: ["integer", "null"]
+        sequenceLength:
+          type: ["integer", "null"]
+        genomeFile:
+          type: ["string", "null"]
+        summary:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    PredictionInput:
+      type: object
+      required: [userId, virusName, model]
+      properties:
+        userId:
+          type: string
+        virusName:
+          type: string
+        virusId:
+          type: integer
+        model:
+          type: string
+        genomeSequence:
+          type: string
+        genomeFile:
+          type: string
+
+    MutationReport:
+      type: object
+      required: [predictionId, mutations, summary]
+      properties:
+        predictionId:
+          type: integer
+        mutations:
+          type: array
+          items:
+            $ref: "#/components/schemas/MutationDetail"
+        summary:
+          type: string
+        riskAssessment:
+          type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+
+    MutationDetail:
+      type: object
+      required: [position, originalBase, mutatedBase, impact]
+      properties:
+        position:
+          type: integer
+        originalBase:
+          type: string
+        mutatedBase:
+          type: string
+        impact:
+          type: string
+          description: benign | moderate | severe
+        confidence:
+          type: number
+        notes:
+          type: ["string", "null"]
+
+    # ── Monitoring ─────────────────────────────────────────────────────────────
+    MonitoringEvent:
+      type: object
+      required: [id, virusName, region, severity, eventType, createdAt]
+      properties:
+        id:
+          type: integer
+        virusName:
+          type: string
+        virusId:
+          type: ["integer", "null"]
+        region:
+          type: string
+        country:
+          type: ["string", "null"]
+        severity:
+          type: string
+          description: low | medium | high | critical
+        eventType:
+          type: string
+          description: mutation_detected | spread | outbreak | contained
+        casesReported:
+          type: ["integer", "null"]
+        description:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    MonitoringEventInput:
+      type: object
+      required: [virusName, region, severity, eventType]
+      properties:
+        virusName:
+          type: string
+        virusId:
+          type: integer
+        region:
+          type: string
+        country:
+          type: string
+        severity:
+          type: string
+        eventType:
+          type: string
+        casesReported:
+          type: integer
+        description:
+          type: string
+
+    Alert:
+      type: object
+      required: [id, title, severity, region, virusName, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        severity:
+          type: string
+        region:
+          type: string
+        virusName:
+          type: string
+        description:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    # ── Analytics ──────────────────────────────────────────────────────────────
+    DashboardStats:
+      type: object
+      required: [totalPredictions, activeMonitoring, highRiskCount, aiAccuracy, pendingAnalyses, criticalAlerts]
+      properties:
+        totalPredictions:
+          type: integer
+        activeMonitoring:
+          type: integer
+        highRiskCount:
+          type: integer
+        aiAccuracy:
+          type: number
+        pendingAnalyses:
+          type: integer
+        criticalAlerts:
+          type: integer
+        weeklyPredictionsDelta:
+          type: ["number", "null"]
+        weeklyRiskDelta:
+          type: ["number", "null"]
+
+    TrendDataPoint:
+      type: object
+      required: [date, mutations, predictions, riskScore]
+      properties:
+        date:
+          type: string
+        mutations:
+          type: integer
+        predictions:
+          type: integer
+        riskScore:
+          type: number
+
+    RiskDistributionItem:
+      type: object
+      required: [riskLevel, count, percentage]
+      properties:
+        riskLevel:
+          type: string
+        count:
+          type: integer
+        percentage:
+          type: number
+
+    RegionActivity:
+      type: object
+      required: [region, events, riskLevel, virusCount]
+      properties:
+        region:
+          type: string
+        events:
+          type: integer
+        riskLevel:
+          type: string
+        virusCount:
+          type: integer
+
+    ActivityItem:
+      type: object
+      required: [id, type, title, description, timestamp]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          description: prediction | monitoring | alert | virus
+        title:
+          type: string
+        description:
+          type: string
+        severity:
+          type: ["string", "null"]
+        timestamp:
+          type: string
+          format: date-time
+
+    # ── AI Assistant ───────────────────────────────────────────────────────────
+    Conversation:
+      type: object
+      required: [id, title, createdAt]
+      properties:
+        id:
+          type: integer
+        userId:
+          type: ["string", "null"]
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    ConversationInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        userId:
+          type: string
+
+    Message:
+      type: object
+      required: [id, conversationId, role, content, createdAt]
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        role:
+          type: string
+          description: user | assistant
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    MessageInput:
+      type: object
+      required: [content, userId]
+      properties:
+        content:
+          type: string
+        userId:
+          type: string

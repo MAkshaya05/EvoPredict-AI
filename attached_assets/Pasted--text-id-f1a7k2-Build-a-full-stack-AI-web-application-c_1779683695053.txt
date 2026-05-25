@@ -1,0 +1,109 @@
+```text id="f1a7k2"
+Build a full-stack AI web application called “EvoPredict AI – Predictive Viral Mutation Intelligence System”.
+
+The application should be simple, minimal, clean, and professional.
+Do NOT use heavy animations or overdesigned UI.
+Use only smooth transitions and lightweight effects.
+
+Tech Stack:
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Recharts
+- Python FastAPI backend for AI processing
+
+Design Requirements:
+- Dark theme
+- Minimal biotech/AI style
+- Responsive layout
+- Clean dashboard UI
+- Rounded cards
+- Soft shadows
+- Blue and cyan accent colors
+- Simple typography
+- Lightweight and fast
+
+Main Features:
+
+1. Authentication
+- Login
+- Sign Up
+- Forgot Password
+- Supabase authentication
+- Protected dashboard routes
+
+2. Dashboard
+- Sidebar navigation
+- Statistics cards
+- Real charts using database data
+- Recent activity table
+- Virus monitoring overview
+
+3. Mutation Prediction System
+Users can:
+- Upload genome sequence files
+- Enter virus names
+- Select prediction models
+- Run mutation analysis
+
+Backend should:
+- Process uploaded data
+- Store analysis history in Supabase
+- Generate mutation prediction reports
+- Calculate risk levels
+- Return AI confidence scores
+
+4. Database
+Create Supabase tables for:
+- Users
+- Virus data
+- Prediction history
+- Mutation reports
+- Monitoring logs
+
+5. Real-Time Monitoring
+- Live mutation updates
+- Region tracking
+- Severity indicators
+- Recent outbreak alerts
+
+6. Analytics
+- Mutation trend charts
+- Prediction accuracy graphs
+- Virus spread timeline
+- Historical reports
+
+7. AI Assistant
+- Chat interface
+- Answer virus-related questions
+- Explain mutation reports
+- Generate summaries
+
+Backend Requirements:
+- Create FastAPI server
+- REST APIs for predictions
+- File upload handling
+- Database integration
+- API routes for analytics
+- Authentication middleware
+
+Frontend Requirements:
+- Connect frontend with backend APIs
+- Fetch real database data
+- Dynamic charts
+- Loading states
+- Error handling
+- Responsive components
+
+Important:
+- Build complete working application
+- Use real backend logic
+- Do not use mock data
+- Keep code modular and clean
+- Keep UI simple and professional
+- Avoid unnecessary animations
+- Generate complete project structure
+- Include setup instructions
+- Include environment variable examples
+```
